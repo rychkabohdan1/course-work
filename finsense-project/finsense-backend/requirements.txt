@@ -1,0 +1,16 @@
+alembic
+fastapi
+uvicorn[standard]
+bcrypt
+sqlalchemy
+asyncpg
+psycopg2-binary
+pydantic-settings
+pydantic[email]
+python-jose[cryptography]
+python-multipart
+pandas
+numpy
+scikit-learn
+joblib
+prophet

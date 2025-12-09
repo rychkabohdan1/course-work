@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:15-alpine
+    restart: always
+    volumes:
+      - data:/var/lib/postgresql/data
+    env_file:
+      - finsense-backend/.env
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./finsense-backend
+    restart: always
+    volumes:
+      - ./finsense-backend:/app
+    env_file:
+      - finsense-backend/.env
+    environment:
+      - POSTGRES_HOST=db
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  frontend:
+    build: ./finsense-frontend
+    restart: always
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  data:
